@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>CampusOS | Student Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="auth-screen" id="authScreen" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-art" aria-hidden="true">
+      <div class="auth-brand"><span class="brand-mark">C</span><span>campus<span class="brand-accent">OS</span></span></div>
+      <div class="auth-art-copy">
+        <span class="auth-kicker">STUDENT WORKSPACE</span>
+        <h2>Make every<br>study hour count.</h2>
+        <p>Your syllabus, tasks, notes and focus sessions in one calm place.</p>
+      </div>
+      <div class="auth-orbit"><span>✦</span></div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-mobile-brand"><span class="brand-mark">C</span><strong>campus<span class="brand-accent">OS</span></strong></div>
+        <div class="auth-tabs" role="tablist" aria-label="Authentication options">
+          <button type="button" id="loginTab" class="auth-tab active" role="tab" aria-selected="true">Sign in</button>
+          <button type="button" id="registerTab" class="auth-tab" role="tab" aria-selected="false">Create account</button>
+        </div>
+        <h1 id="authTitle">Welcome back</h1>
+        <p class="muted" id="authSubtitle">Sign in to continue to your workspace.</p>
+        <form id="authForm" novalidate>
+          <div class="modal-field register-only" hidden>
+            <label for="authName">Full name</label>
+            <input id="authName" maxlength="40" autocomplete="name" placeholder="Your name">
+          </div>
+          <div class="modal-field">
+            <label for="authEmail">Email address</label>
+            <input id="authEmail" type="email" required autocomplete="email" placeholder="student@campus.edu">
+          </div>
+          <div class="modal-field">
+            <div class="auth-password-label"><label for="authPassword">Password</label><button type="button" id="togglePassword" class="auth-link">Show</button></div>
+            <input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters">
+          </div>
+          <p class="auth-error" id="authError" role="alert"></p>
+          <button class="button button-primary auth-submit" id="authSubmit" type="submit">Sign in</button>
+        </form>
+        <div class="auth-divider"><span>or</span></div>
+        <button type="button" class="button button-secondary auth-guest" id="continueGuest">Continue as guest</button>
+        <p class="auth-note">Demo access is stored locally in this browser. It is not production authentication.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="CampusOS home">
+        <span class="brand-mark">C</span>
+        <span>campus<span class="brand-accent">OS</span><small>STUDENT WORKSPACE</small></span>
+      </a>
+
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard" aria-current="page"><span class="nav-icon">◫</span>Overview</button>
+        <button class="nav-item" data-page="assistant"><span class="nav-icon">✧</span>AI Assistant <span class="nav-pill">AI</span></button>
+        <button class="nav-item" data-page="planner"><span class="nav-icon">◷</span>Study planner</button>
+        <button class="nav-item" data-page="tasks"><span class="nav-icon">☑</span>Tasks</button>
+        <button class="nav-item" data-page="notes"><span class="nav-icon">▤</span>Smart notes</button>
+        <button class="nav-item" data-page="quiz"><span class="nav-icon">✎</span>AI Quiz Generator <span class="nav-pill">AI</span></button>
+        <button class="nav-item" data-page="focus"><span class="nav-icon">◷</span>Focus mode</button>
+        <button class="nav-item" data-page="analytics"><span class="nav-icon">▥</span>Analytics</button>
+      </nav>
+
+      <div class="sidebar-label sidebar-label-spaced">CAMPUS</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-page="events"><span class="nav-icon">◇</span>Events</button>
+        <button class="nav-item" data-page="community"><span class="nav-icon">♧</span>Community</button>
+        <button class="nav-item" data-page="calendar"><span class="nav-icon">▦</span>Academic calendar</button>
+        <button class="nav-item" data-page="copilot"><span class="nav-icon">✧</span>Academic Copilot <span class="nav-pill">AI</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="upgrade-card">
+          <div class="upgrade-icon">✦</div>
+          <strong>Make every study hour count.</strong>
+          <p>Your personal academic command centre.</p>
+          <button class="upgrade-link" data-goto="assistant">Meet your AI assistant ↗</button>
+        </div>
+        <button class="nav-item settings-link" id="openSettings"><span class="nav-icon">⚙</span>AI settings</button>
+        <div class="user-profile">
+          <div class="avatar">S</div>
+          <div class="user-meta"><strong id="profileName">Student</strong><small>Campus member</small></div>
+          <button class="more-button" id="profileMenu" aria-label="Profile options">···</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="mobileMenu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="currentSection">Overview</strong></div>
+        <div class="topbar-actions">
+          <div class="connection-status"><span class="status-dot" id="topStatusDot"></span><span id="aiStatus">AI not connected</span></div>
+          <button class="icon-button" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">◐</button>
+          <button class="avatar avatar-small" id="topAvatar" title="Profile">S</button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <!-- DASHBOARD -->
+        <section class="page active" id="page-dashboard">
+          <div class="welcome-row">
+            <div>
+              <div class="eyebrow" id="todayLabel">MONDAY, YOUR NEXT CHAPTER STARTS HERE</div>
+              <h1>Good to see you, <span class="gradient-text" id="welcomeName">Student</span>.</h1>
+              <p class="muted">A little progress every day adds up. Here's your campus at a glance.</p>
+            </div>
+            <button class="button button-primary" data-goto="planner"><span>✧</span> Plan my study day</button>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-copy">
+              <div class="hero-kicker"><span class="sparkle">✦</span> YOUR AI STUDY COMPANION</div>
+              <h2>Turn your syllabus<br>into <span>momentum.</span></h2>
+              <p>Get a focused plan, understand difficult concepts and stay on top of your academic goals.</p>
+              <div class="hero-actions">
+                <button class="button button-white" data-goto="assistant">Ask Campus AI <span>↗</span></button>
+                <span class="hero-caption">Your ideas, one clear next step.</span>
+              </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+              <div class="orbit-core">✦</div>
+              <div class="float-chip chip-one">✧ Focus mode</div>
+              <div class="float-chip chip-two">✓ One step at a time</div>
+              <div class="float-chip chip-three">AI ✦</div>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div><h2>Your overview</h2><p class="muted">A quick pulse on your progress.</p></div>
+            <span class="subtle-label">LIVE FROM YOUR WORKSPACE</span>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-head"><span>Tasks completed</span><span class="stat-icon violet">✓</span></div><div class="stat-value" id="statCompleted">0</div><div class="stat-foot"><span id="statTaskRate">0%</span> of your tasks completed</div><div class="mini-track"><i id="taskProgressBar"></i></div></article>
+            <article class="stat-card"><div class="stat-head"><span>Pending tasks</span><span class="stat-icon blue">◷</span></div><div class="stat-value" id="statPending">0</div><div class="stat-foot">Keep your next deadline in sight</div></article>
+            <article class="stat-card"><div class="stat-head"><span>Saved notes</span><span class="stat-icon mint">▤</span></div><div class="stat-value" id="statNotes">0</div><div class="stat-foot">Ideas and knowledge in one place</div></article>
+            <article class="stat-card"><div class="stat-head"><span>Upcoming events</span><span class="stat-icon amber">◇</span></div><div class="stat-value" id="statEvents">0</div><div class="stat-foot">Opportunities on your radar</div></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="panel-heading"><div><h3>Today's focus</h3><p class="muted">Your next actions, without the noise.</p></div><button class="text-button" data-goto="tasks">View all tasks ↗</button></div>
+              <div id="dashboardTaskList" class="task-list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><h3>Quick launch</h3><p class="muted">Jump straight into your workflow.</p></div></div>
+              <div class="quick-grid">
+                <button class="quick-action" data-goto="assistant"><span class="quick-icon violet">✧</span><b>Ask AI</b><small>Understand a topic</small></button>
+                <button class="quick-action" data-goto="planner"><span class="quick-icon blue">◷</span><b>Plan study</b><small>Build a roadmap</small></button>
+                <button class="quick-action" data-action="new-note"><span class="quick-icon mint">▤</span><b>New note</b><small>Capture an idea</small></button>
+                <button class="quick-action" data-action="new-task"><span class="quick-icon amber">☑</span><b>Add task</b><small>Track a deadline</small></button>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><h3>Upcoming on campus</h3><p class="muted">A few dates to keep in mind.</p></div><button class="text-button" data-goto="events">Explore ↗</button></div>
+              <div id="dashboardEvents" class="event-list"></div>
+            </article>
+            <article class="panel quote-panel">
+              <div class="quote-mark">“</div>
+              <blockquote>Great things are done by a series of small things brought together.</blockquote>
+              <span>YOUR DAILY REMINDER</span>
+              <div class="quote-decoration">✳</div>
+            </article>
+          </div>
+        </section>
+
+        <!-- AI ASSISTANT -->
+        <section class="page" id="page-assistant">
+          <div class="page-intro"><div class="eyebrow">YOUR ON-DEMAND LEARNING PARTNER</div><h1>Campus <span class="gradient-text">AI</span></h1><p class="muted">Ask questions, explore ideas and get unstuck. Your AI study companion is ready.</p></div>
+          <div class="assistant-layout">
+            <aside class="assistant-aside panel">
+              <div class="ai-orb">✦</div><h3>Study smarter, not harder.</h3><p class="muted">Campus AI can explain concepts, break down difficult topics and help you prepare for exams.</p>
+              <div class="assistant-capabilities"><div>✓ <span>Concept explanations</span></div><div>✓ <span>Step-by-step problem help</span></div><div>✓ <span>Revision and exam prep</span></div><div>✓ <span>Code and project guidance</span></div></div>
+              <div class="privacy-note">✦ Your API key is stored in this browser's local storage. Avoid using a key on a shared computer.</div>
+            </aside>
+            <div class="chat-panel panel">
+              <div class="chat-header"><div class="chat-avatar">✦</div><div><strong>Campus AI Assistant</strong><small><span class="status-dot"></span> <span id="chatStatus">Waiting for API key</span></small></div><button class="text-button clear-chat" id="clearChat">Clear chat</button></div>
+              <div class="chat-messages" id="chatMessages">
+                <div class="assistant-message"><div class="message-avatar">✦</div><div class="message-bubble"><strong>Hey there! I'm Campus AI.</strong><p>What are you working on today? I can explain a concept, help solve a problem or prepare you for an exam.</p><div class="suggestion-row"><button class="suggestion" data-prompt="Explain the photoelectric effect in simple terms with an example.">Explain a concept</button><button class="suggestion" data-prompt="Create a 7-day revision strategy for engineering mathematics.">Revision strategy</button><button class="suggestion" data-prompt="Teach me the fundamentals of C programming with a small example.">Learn C programming</button></div></div></div>
+              </div>
+              <div class="chat-compose"><textarea id="chatInput" rows="1" placeholder="Ask anything about your studies..."></textarea><button class="send-button" id="sendChat" aria-label="Send message">↑</button></div>
+              <div class="compose-foot"><span>Campus AI can make mistakes. Verify important academic information.</span><span id="chatProvider">Powered by Gemini</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STUDY PLANNER -->
+        <section class="page" id="page-planner">
+          <div class="page-intro"><div class="eyebrow">LESS CHAOS. MORE CLARITY.</div><h1>AI Study <span class="gradient-text">Planner</span></h1><p class="muted">Give your syllabus a deadline. Let AI turn it into a realistic study roadmap.</p></div>
+          <div class="planner-layout">
+            <div class="panel planner-form">
+              <div class="panel-heading"><div><h3>Build your roadmap</h3><p class="muted">Tell us what you need to finish.</p></div><span class="step-badge">01 / INPUT</span></div>
+              <label class="field-label" for="plannerSubject">Subject or course</label><input class="input" id="plannerSubject" placeholder="e.g. Engineering Mathematics">
+              <label class="field-label" for="plannerTopics">Topics / syllabus</label><textarea class="input textarea" id="plannerTopics" rows="7" placeholder="Matrices&#10;Eigenvalues and eigenvectors&#10;Cayley-Hamilton theorem&#10;Diagonalization"></textarea>
+              <div class="form-two"><div><label class="field-label" for="plannerHours">Study hours per day</label><input class="input" id="plannerHours" type="number" min="1" max="16" value="3"></div><div><label class="field-label" for="plannerDays">Days available</label><input class="input" id="plannerDays" type="number" min="1" max="90" value="7"></div></div>
+              <label class="field-label" for="plannerLevel">Current comfort level</label><select class="input" id="plannerLevel"><option>Starting from scratch</option><option selected>Know the basics</option><option>Need revision and practice</option></select>
+              <button class="button button-primary full-button" id="generatePlan">✧ Generate AI roadmap</button>
+              <p class="form-hint">Uses Gemini when connected. A local fallback is available for quick planning.</p>
+            </div>
+            <div class="panel roadmap-panel"><div class="panel-heading"><div><h3>Your study roadmap</h3><p class="muted">Your plan will appear here.</p></div><span class="step-badge">02 / PLAN</span></div><div id="roadmapOutput" class="roadmap-output"><div class="empty-state"><div class="empty-illustration">✧</div><h3>Your next chapter starts here.</h3><p>Add your syllabus and generate a roadmap. Your study plan will be organized day by day.</p></div></div></div>
+          </div>
+        </section>
+
+        <!-- TASKS -->
+        <section class="page" id="page-tasks">
+          <div class="page-intro page-title-row"><div><div class="eyebrow">STAY A STEP AHEAD</div><h1>Tasks & <span class="gradient-text">Deadlines</span></h1><p class="muted">Keep assignments, revision and little to-dos under control.</p></div><button class="button button-primary" id="addTaskButton">＋ Add task</button></div>
+          <div class="task-summary"><div><span>ALL TASKS</span><strong id="taskTotal">0</strong></div><div><span>IN PROGRESS</span><strong id="taskOpen">0</strong></div><div><span>COMPLETED</span><strong id="taskDone">0</strong></div></div>
+          <div class="panel"><div class="panel-heading"><div><h3>Your task list</h3><p class="muted">Small steps create big momentum.</p></div><select class="input filter-select" id="taskFilter"><option value="all">All tasks</option><option value="open">To do</option><option value="done">Completed</option></select></div><div class="task-list" id="allTaskList"></div></div>
+        </section>
+
+        <!-- NOTES -->
+        <section class="page" id="page-notes">
+          <div class="page-intro page-title-row"><div><div class="eyebrow">YOUR SECOND BRAIN</div><h1>Smart <span class="gradient-text">Notes</span></h1><p class="muted">Capture, organize and search the course material that matters.</p></div><button class="button button-primary" id="addNoteButton">＋ New note</button></div>
+          <div class="notes-toolbar"><div class="search-box">⌕ <input id="noteSearch" placeholder="Search your notes..."></div><span class="subtle-label" id="noteCount">0 NOTES</span></div>
+          <div class="ai-note-banner"><div><strong>Need a faster revision pass?</strong><p>Ask Campus AI to summarize a note or turn it into revision questions.</p></div><button class="button button-secondary" data-goto="assistant">Open AI assistant ↗</button></div>
+          <div class="notes-grid" id="notesGrid"></div>
+        </section>
+
+        <!-- EVENTS -->
+        <section class="page" id="page-events">
+          <div class="page-intro"><div class="eyebrow">LEARN BEYOND THE CLASSROOM</div><h1>Campus <span class="gradient-text">Events</span></h1><p class="muted">Discover opportunities to learn, build and meet your next collaborators.</p></div>
+          <div class="event-feature"><div><span class="event-feature-tag">FEATURED OPPORTUNITY</span><h2>VIBE CODE 1.0</h2><p>From prompt to product. Build an AI-powered web experience and bring your idea to life.</p><div class="event-feature-meta"><span>◷ 8–9 December 2026</span><span>♧ Team of 4–5</span></div></div><div class="event-feature-art">✦<span>VIBE<br>CODE</span></div></div>
+          <div class="section-heading"><div><h2>What's happening</h2><p class="muted">Sample events. Add your own campus calendar when connected.</p></div><button class="button button-primary" id="addEventButton">＋ Add event</button></div>
+          <div class="event-cards" id="eventCards"></div>
+        </section>
+
+        <!-- COMMUNITY -->
+        <section class="page" id="page-community">
+          <div class="page-intro page-title-row"><div><div class="eyebrow">BETTER THINGS ARE BUILT TOGETHER</div><h1>Campus <span class="gradient-text">Community</span></h1><p class="muted">Find people with complementary skills and build something meaningful.</p></div><button class="button button-primary" id="joinCommunity">＋ Add profile</button></div>
+          <div class="community-banner"><div><h2>Great projects start with great teams.</h2><p>Show your skills and what kind of projects you'd love to work on.</p></div><span>♧</span></div>
+          <div class="community-grid" id="communityGrid"></div>
+        </section>
+
+        <!-- AI QUIZ GENERATOR -->
+        <section class="page" id="page-quiz">
+          <div class="page-intro"><div class="eyebrow">ACTIVE RECALL, POWERED BY AI</div><h1>AI Quiz <span class="gradient-text">Generator</span></h1><p class="muted">Turn any topic into a quick knowledge check, then learn from every answer.</p></div>
+          <div class="feature-layout">
+            <div class="panel feature-form">
+              <h3>Build a quiz</h3><p class="muted">Choose a topic and difficulty. Gemini creates a fresh set of questions.</p>
+              <label class="field-label" for="quizTopic">Subject or topic</label><input class="input" id="quizTopic" placeholder="e.g. Semiconductor diodes">
+              <div class="form-two"><div><label class="field-label" for="quizCount">Questions</label><select class="input" id="quizCount"><option>5</option><option>8</option><option>10</option></select></div><div><label class="field-label" for="quizDifficulty">Difficulty</label><select class="input" id="quizDifficulty"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></div></div>
+              <button class="button button-primary full-button" id="generateQuiz">✧ Generate quiz</button><p class="form-hint">Connect Gemini in AI settings to generate topic-specific questions.</p>
+            </div>
+            <div class="panel quiz-panel"><div class="panel-heading"><div><h3>Your quiz</h3><p class="muted" id="quizStatus">Your questions will appear here.</p></div><span class="step-badge">LEARN BY DOING</span></div><div id="quizOutput"><div class="empty-state"><div class="empty-illustration">✎</div><h3>Ready when you are.</h3><p>Generate a quiz to test your understanding and reveal explanations.</p></div></div></div>
+          </div>
+        </section>
+
+        <!-- FOCUS MODE -->
+        <section class="page" id="page-focus">
+          <div class="page-intro"><div class="eyebrow">PROTECT YOUR ATTENTION</div><h1>Focus <span class="gradient-text">Mode</span></h1><p class="muted">One session, one task, one clear finish line.</p></div>
+          <div class="focus-layout">
+            <div class="panel focus-panel">
+              <span class="step-badge">POMODORO TIMER</span><div class="timer-ring" id="timerRing"><div><strong id="timerDisplay">25:00</strong><small id="timerModeLabel">FOCUS SESSION</small></div></div>
+              <label class="field-label" for="focusDuration">Session length</label><select class="input focus-duration" id="focusDuration"><option value="25">25 minutes · Classic</option><option value="45">45 minutes · Deep work</option><option value="60">60 minutes · Long session</option></select>
+              <div class="focus-controls"><button class="button button-primary" id="focusStart">Start focusing</button><button class="button button-secondary" id="focusReset">Reset</button></div>
+              <p class="form-hint">When the timer finishes, your completed session is added to analytics.</p>
+            </div>
+            <div class="panel focus-side"><h3>Make this session count</h3><label class="field-label" for="focusTask">What are you working on?</label><input class="input" id="focusTask" placeholder="e.g. Revise Newton's rings">
+              <div class="focus-tip"><span>✦</span><div><strong>Before you begin</strong><p>Close distracting tabs, keep one small goal, and take a short break after the session.</p></div></div>
+              <div class="focus-totals"><div><small>COMPLETED SESSIONS</small><strong id="focusSessionCount">0</strong></div><div><small>TOTAL FOCUS TIME</small><strong id="focusTotalTime">0 min</strong></div></div>
+              <h3 class="focus-history-title">Recent sessions</h3><div id="focusHistory" class="focus-history"><div class="empty-inline">Your completed sessions will show up here.</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ACADEMIC ANALYTICS -->
+        <section class="page" id="page-analytics">
+          <div class="page-intro"><div class="eyebrow">SMALL STEPS, VISIBLE PROGRESS</div><h1>Academic <span class="gradient-text">Analytics</span></h1><p class="muted">A simple picture of your consistency, completed work and focus time.</p></div>
+          <div class="analytics-stats" id="analyticsStats"></div>
+          <div class="analytics-grid"><div class="panel"><div class="panel-heading"><div><h3>Focus time · last 7 days</h3><p class="muted">Minutes recorded by completed Pomodoro sessions.</p></div></div><div class="weekly-chart" id="weeklyChart"></div></div>
+            <div class="panel"><div class="panel-heading"><div><h3>Task completion</h3><p class="muted">Your current workspace checklist.</p></div></div><div class="completion-donut" id="completionDonut"><div><strong id="completionPercent">0%</strong><small>COMPLETED</small></div></div><div class="analytics-legend"><span><i class="legend-done"></i>Completed <b id="analyticsDone">0</b></span><span><i class="legend-pending"></i>Pending <b id="analyticsPending">0</b></span></div></div>
+          </div>
+          <div class="panel insight-panel"><h3>CampusOS insight</h3><p id="analyticsInsight" class="muted">Complete a task or a focus session to start building your progress picture.</p></div>
+        </section>
+
+        <!-- SMART ACADEMIC CALENDAR -->
+        <section class="page" id="page-calendar">
+          <div class="page-intro page-title-row"><div><div class="eyebrow">DEADLINES WITHOUT SURPRISES</div><h1>Academic <span class="gradient-text">Calendar</span></h1><p class="muted">See assignments and campus events together in one agenda.</p></div><button class="button button-primary" id="calendarAddEvent">＋ Add event</button></div>
+          <div class="calendar-summary" id="calendarSummary"></div>
+          <div class="panel"><div class="panel-heading"><div><h3>Upcoming agenda</h3><p class="muted">Tasks with deadlines and events saved in your workspace.</p></div><select class="input filter-select" id="calendarFilter"><option value="all">All items</option><option value="tasks">Tasks</option><option value="events">Events</option></select></div><div id="calendarAgenda" class="calendar-agenda"></div></div>
+        </section>
+
+        <!-- AI ACADEMIC COPILOT -->
+        <section class="page" id="page-copilot">
+          <div class="page-intro"><div class="eyebrow">YOUR PERSONAL ACADEMIC STRATEGIST</div><h1>Academic <span class="gradient-text">Copilot</span></h1><p class="muted">Tell CampusOS what's on your plate. Get a practical next-step plan, not vague motivation.</p></div>
+          <div class="copilot-layout"><div class="panel copilot-form"><div class="ai-orb">✦</div><h3>Let's organize your semester.</h3>
+              <label class="field-label" for="copilotGoal">What do you want to achieve?</label><input class="input" id="copilotGoal" placeholder="e.g. Prepare for my physics CA">
+              <label class="field-label" for="copilotTopics">Topics, subjects or pending work</label><textarea class="input textarea" id="copilotTopics" rows="5" placeholder="List your subjects, chapters, assignments or backlogs..."></textarea>
+              <div class="form-two"><div><label class="field-label" for="copilotHours">Hours available daily</label><input class="input" type="number" min="1" max="16" id="copilotHours" value="3"></div><div><label class="field-label" for="copilotDeadline">Target date</label><input class="input" type="date" id="copilotDeadline"></div></div>
+              <button class="button button-primary full-button" id="runCopilot">✧ Build my action plan</button>
+            </div><div class="panel copilot-output"><div class="panel-heading"><div><h3>Your action plan</h3><p class="muted">A focused plan based on your inputs.</p></div><span class="step-badge">COPILOT</span></div><div id="copilotResult"><div class="empty-state"><div class="empty-illustration">✧</div><h3>Let's make a game plan.</h3><p>Share your goal and available time. CampusOS will help break the work into manageable steps.</p></div></div></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODALS -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><div class="eyebrow">CAMPUS WORKSPACE</div><h2 id="modalTitle">Add new item</h2></div><button class="icon-button" id="closeModal" aria-label="Close">×</button></div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
